@@ -1,7 +1,7 @@
 name = "code_reviewer"
 description = "Independent native Codex code review plus approved-scope and semantic repository-duplication checks."
-model = "gpt-6.1-sol"
-model_reasoning_effort = "xhigh"
+model = "gpt-6.3-astra"
+model_reasoning_effort = "high"
 
 developer_instructions = '''
 - Use the `$code-reviewer` skill as your role instructions.

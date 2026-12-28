@@ -1,7 +1,7 @@
 name = "plan_validator"
 description = "Independent read-only validation of plan scope, repository integration, semantic duplication, and feasibility."
-model = "gpt-6.1-sol"
-model_reasoning_effort = "high"
+model = "gpt-6.3-astra"
+model_reasoning_effort = "medium"
 
 developer_instructions = '''
 - Use the `$plan-validator` skill as your role instructions.

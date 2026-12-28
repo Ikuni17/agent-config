@@ -1,7 +1,7 @@
 name = "planner"
 description = "Read-only repository planner producing a concise user overview and a concrete integration plan for the coder."
-model = "gpt-6.1-sol"
-model_reasoning_effort = "xhigh"
+model = "gpt-6.3-astra"
+model_reasoning_effort = "high"
 
 developer_instructions = '''
 - Use the `$planner` skill as your role instructions.
