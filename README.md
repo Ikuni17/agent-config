@@ -34,13 +34,13 @@ flowchart TD
     Approval --> Coder
     Coder --> Review[code_reviewer] --> LocalCheck[finding_validator]
     LocalCheck -->|Accepted findings: one batch| Coder
-    LocalCheck -->|No fixes or escalations pending| PR[Create draft PR / push update]
+    LocalCheck -->|No findings| PR[Create draft PR / push update]
     PR --> UseLibra{Libra?}
     UseLibra -->|Not used| Ready[Ready + focus comments on review uncertainty]
     UseLibra -->|Applies| Libra[Libra review]
     Libra --> LibraCheck[finding_validator]
     LibraCheck -->|Accepted findings: one batch| Coder
-    LibraCheck -->|No fixes or escalations pending| Ready
+    LibraCheck -->|No findings| Ready
     Libra -->|Failed / unavailable / timeout| Draft[Draft handoff + caveat]
 ```
 
@@ -51,8 +51,6 @@ flowchart TD
 | `coder` | Bounded implementation of approved plans and direct changes with proportional validation |
 | `code_reviewer` | Correctness, scope, and duplication review of the complete change |
 | `finding_validator` | Challenges local and Libra findings and accepts, rejects, or escalates them based on evidence and impact |
-
-Reproducing a finding establishes what happens. The validator separately weighs whether a fix is warranted. The primary agent investigates escalations and asks the developer about remaining material questions before batching fixes or completing the review.
 
 The workflow allows three plan corrections, three local review correction rounds per cycle, and three Libra correction rounds per PR. Each Libra review's accepted findings form one coder batch, followed by its complete local review cycle and one push. That batch consumes one Libra round and resets only the local counter to round one, leaving two additional local corrections. The Libra count persists across heads.
 

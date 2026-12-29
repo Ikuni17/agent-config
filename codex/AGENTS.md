@@ -39,8 +39,8 @@
 
 ## Finding validation
 
-- For local and Libra reviews, give a fresh `finding_validator` the original review unchanged, with requirements, revisions, and prior decisions supplied separately.
-- The primary agent investigates escalations and asks the user only if a material question remains. Record the resulting acceptance or rejection and its basis before batching fixes or treating the review as complete.
+- Give a fresh `finding_validator` each local or Libra review unchanged. Supply requirements, revisions, and prior decisions separately.
+- The primary agent investigates escalations and asks the user only about unresolved material questions. Record each acceptance or rejection and its reason before batching fixes or closing review.
 
 ## Implementation and local review
 
