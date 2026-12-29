@@ -9,7 +9,7 @@
 
 ## Task context
 
-- Keep compact state in conversation: requirements or assignment, any plan version and approval, base and current revisions, correction counters, Libra applicability and deadline, accepted/rejected findings, latest `Human verification` items, and pending review IDs.
+- Keep compact state in conversation: requirements or assignment, any plan version and approval, base and current revisions, correction counters, Libra applicability and deadline, accepted/rejected findings and open escalations, latest `Human verification` items, and pending review IDs.
 - Preserve this state through compaction and handoffs. Pass original reviews directly and unchanged; keep verification notes separate from the original review output and findings.
 
 ## Global contract
@@ -37,12 +37,17 @@
 4. Check the validator's independent decision evidence for every material addition before accepting validation and presenting the planner's result as returned; do not author or reformat it. In Plan mode, present it through the plan mechanism under Tool mechanics and obtain approval before implementing the plan. Plan-mode restrictions apply until the mode changes.
 5. Route user plan corrections to `planner` and update the actual plan in the same turn. Material revisions return through fresh validation and approval; routine in-scope file assignments can change without reopening approval.
 
+## Finding validation
+
+- Give a fresh `finding_validator` each local or Libra review unchanged. Supply requirements, revisions, and prior decisions separately.
+- The primary agent investigates escalations and asks the user only about unresolved material questions. Record each acceptance or rejection and its reason before batching fixes or closing review.
+
 ## Implementation and local review
 
 The primary agent may skip `code_reviewer` and `finding_validator` for changes it judges simple. Run appropriate checks and disclose the skipped review and reason in the final handoff.
 
 1. Assign implementation to `coder`, then send the complete change and validation context to a fresh `code_reviewer`.
-2. Pass the original review directly and unchanged to a fresh `finding_validator`.
+2. Apply `Finding validation` to the returned review.
 3. Send all accepted original findings and verification notes to `coder` in one assignment and fix batch, then review and verify the complete batch. Preserve rejections with reasons and reconsider them only with new evidence.
 4. Allow three local correction rounds per cycle. One round is a complete coder fix batch followed by review and finding validation. Each Libra fix batch resets only the local counter and starts a new local cycle at round one, leaving at most two additional local correction batches. Stop before a fourth round if accepted material findings remain; preserve the work and PR state for user intervention.
 5. When no accepted material findings remain, perform final integration checks before publication.
@@ -53,7 +58,7 @@ The primary agent may skip `code_reviewer` and `finding_validator` for changes i
 - Libra is optional. Make a bounded applicability check using repository instructions, settings, required checks, and current or recent integration evidence. Use local review alone when optional Libra is explicitly disabled or none is detected. A missing status alone never disables a known integration; record applicability and evidence.
 - When Libra applies, honor configured required labels, any draft-bypass label needed for eligibility, and review policies. Poll the `Libra` status for the exact current head SHA and inspect its matching review result and comments; a successful status can contain findings. Treat uncertain result matching as incomplete. Retain applicable older feedback and exclude superseded runs.
 - Wait at most **10 minutes per head** from its first poll. Record the deadline in conversation and retain it across resumptions; use waits of at most 60 seconds and give concise progress updates.
-- Validate findings from each matched current-head Libra review together. Send all accepted original findings and verification notes to `coder` in one assignment and fix batch, complete the batch's local review cycle, then push once and inspect the new head. Do not run a separate coder/review/push cycle per finding.
+- Apply `Finding validation` to all findings from each matched current-head Libra review together. Send all accepted original findings and verification notes to `coder` in one assignment and fix batch, complete the batch's local review cycle, then push once and inspect the new head. Do not run a separate coder/review/push cycle per finding.
 - Each Libra fix batch counts as one of three Libra correction rounds per PR and restarts the local cycle at round one. Reset only the local counter; preserve the Libra count across heads and ask the user before a fourth batch. Process later Libra results the same way without waiting for future runs to enlarge a batch. Reply to any rejected Libra findings with a short explanation. Accepted and fixed Libra findings will be automatically resolved by Libra with a comment linking the commit SHA and do not require a reply.
 - Mark the PR ready after completed local-only review or a settled Libra review with no accepted material findings. Verify the published state and latest applicable Libra activity before preparing focus comments.
 - Preserve the draft with an explicit caveat when applicability is unresolved or expected Libra results fail, are unavailable, or remain incomplete at the deadline. Preserve the current PR state on correction-limit escalation.

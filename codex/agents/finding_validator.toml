@@ -1,5 +1,5 @@
 name = "finding_validator"
-description = "Independent read-only adjudication of local and Libra findings: evidence, severity, and accept/reject decisions."
+description = "Independently challenge local and Libra findings in read-only mode. Accept, reject, or escalate based on evidence and impact."
 model = "gpt-6.3-astra"
 model_reasoning_effort = "medium"
 

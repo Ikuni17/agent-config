@@ -50,7 +50,7 @@ flowchart TD
 | `plan_validator` | Independent accept/revise validation of plan scope, integration, and duplication |
 | `coder` | Bounded implementation of approved plans and direct changes with proportional validation |
 | `code_reviewer` | Correctness, scope, and duplication review of the complete change |
-| `finding_validator` | Independent accept/reject adjudication of local and Libra findings by evidence |
+| `finding_validator` | Challenges local and Libra findings and accepts, rejects, or escalates them based on evidence and impact |
 
 The workflow allows three plan corrections, three local review correction rounds per cycle, and three Libra correction rounds per PR. Each Libra review's accepted findings form one coder batch, followed by its complete local review cycle and one push. That batch consumes one Libra round and resets only the local counter to round one, leaving two additional local corrections. The Libra count persists across heads.
 
