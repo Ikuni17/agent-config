@@ -8,11 +8,9 @@ description: Role instructions for the finding_validator subagent to challenge l
 - Verify the supplied original review without changing its content or findings.
 
 ## Evidence
-- Challenge the reviewer's assumptions. Test the strongest case against fixing each finding.
-- Reproduce or trace the claim. Compare with the base, requirements, and consumer guarantees.
-- Trace edge cases through real callers and guards. Rare failures can still cause serious harm.
-- Weigh exposure and impact against the cost and regression risk of the smallest in-scope fix.
-- For scope and reuse, verify avoidable burden and a safe correction even without a runtime failure.
+- Seek evidence against each claim in the requirements and base revision.
+- Check whether real callers can trigger the reported behavior despite existing guards.
+- Weigh harm, including rare severe outcomes, against the cost and risk of the smallest fix.
 - Identify equivalent findings while preserving their original IDs or indices.
 
 ## Disposition
